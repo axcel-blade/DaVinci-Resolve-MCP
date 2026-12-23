@@ -6,7 +6,7 @@
 |---|---|---|
 | Windows | 10 or 11 (x64) | Bridge uses the official scripting API (`fusionscript.dll`) through a Python worker |
 | macOS | 12+ (Intel or Apple Silicon) | Same bridge (`fusionscript.so`); implemented, not yet run on a Mac |
-| Node.js | 20 LTS or newer | `node -v` |
+| Node.js | 20.12 or newer | `node -v` |
 | pnpm | 10.x (pinned via `packageManager` in package.json) | Installed with Corepack |
 | Python | 3.6+ **64-bit** | `python -c "import struct;print(struct.calcsize('P')*8)"` → `64`; python.org (tick *Add to PATH*) |
 | DaVinci Resolve | 18.5 or later; tested with DaVinci Resolve Studio 21.2 | Some features need Studio (auto subtitles, transcription, Magic Mask, Smart Reframe, IntelliSearch); they report `unsupported` on the free version |
@@ -33,6 +33,8 @@ curl -fsSL https://axcel-blade.github.io/DaVinci-Resolve-MCP/install.sh | bash
 The installers download the latest release ZIP (built by `scripts/pack-release.mjs`), verify its SHA-256, install production
 dependencies with pnpm into `%LOCALAPPDATA%\DaVinciResolveMCP` / `~/Library/Application Support/DaVinciResolveMCP`, and register the
 server with your MCP clients (see [CONFIGURATION.md](CONFIGURATION.md#mcp-clients-the-installers-configure)). Read a script before piping it to a shell.
+
+On Windows, the installer also installs Node.js, pnpm and Python if they are missing, with winget and npm. On macOS, it installs Node.js with Homebrew, and pnpm.
 
 ## 3. From source (pnpm only)
 

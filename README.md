@@ -52,7 +52,7 @@ See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for details.
 
 ## Quick start
 
-Requirements: **Windows 10/11 or macOS 12+**, Node.js 20+, pnpm (via Corepack), 64-bit Python 3, and DaVinci Resolve 18.5 or later
+Requirements: **Windows 10/11 or macOS 12+**, Node.js 20.12+, pnpm (via Corepack), 64-bit Python 3, and DaVinci Resolve 18.5 or later
 (21 recommended; some features need Studio). Optional: FFmpeg for media analysis and render verification.
 
 ### One-line install
