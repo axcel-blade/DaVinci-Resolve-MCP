@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -29,6 +29,9 @@ describe("config", () => {
   });
 });
 
+// A folder outside every allowed root on this system.
+const OUTSIDE = process.platform === "win32" ? "C:\\Windows" : "/etc";
+
 describe("PathPolicy", () => {
   const root = mkdtempSync(join(tmpdir(), "rmcp-"));
   const policy = new PathPolicy({ outputDir: root, backupDir: root, lutDir: root, allowedWritePaths: [root], allowedReadPaths: [] });
@@ -41,7 +44,16 @@ describe("PathPolicy", () => {
   it("allows writes only under allowed roots", () => {
     expect(policy.write(join(root, "out.mp4"))).toBe(join(root, "out.mp4"));
     expect(() => policy.write(join(root, "..", "escape.mp4"))).toThrow(/not allowed/);
-    expect(() => policy.write("C:\\Windows\\System32\\evil.dll")).toThrow(/not allowed/);
+    expect(() => policy.write(join(OUTSIDE, "evil.dll"))).toThrow(/not allowed/);
+  });
+  it("allows writes when the allowed root is reached through a link, like the macOS temporary folder", () => {
+    const real = join(root, "real");
+    const link = join(root, "link");
+    mkdirSync(real);
+    symlinkSync(real, link, "junction");
+    const p = new PathPolicy({ outputDir: link, backupDir: link, lutDir: link, allowedWritePaths: [link], allowedReadPaths: [] });
+    expect(p.write(join(link, "out.mp4"))).toBe(join(link, "out.mp4"));
+    expect(() => p.write(join(link, "..", "escape.mp4"))).toThrow(/not allowed/);
   });
   it("never overwrites without overwrite: true", () => {
     const f = join(root, "exists.txt");
@@ -55,6 +67,6 @@ describe("PathPolicy", () => {
   });
   it("restricts reads when ALLOWED_READ_PATHS is set", () => {
     const p = new PathPolicy({ outputDir: root, backupDir: root, lutDir: root, allowedWritePaths: [root], allowedReadPaths: [root] });
-    expect(() => p.read("C:\\Windows\\win.ini", { mustExist: false })).toThrow(/outside/);
+    expect(() => p.read(join(OUTSIDE, "win.ini"), { mustExist: false })).toThrow(/outside/);
   });
 });

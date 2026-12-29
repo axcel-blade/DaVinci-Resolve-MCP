@@ -48,7 +48,7 @@ export class PathPolicy {
 
   read(p: string, opts: { mustExist?: boolean; kind?: "file" | "dir" } = {}): string {
     const n = this.normalize(p);
-    if (this.cfg.allowedReadPaths.length && !this.cfg.allowedReadPaths.some((r) => this.within(this.real(n), r))) {
+    if (this.cfg.allowedReadPaths.length && !this.cfg.allowedReadPaths.some((r) => this.within(this.real(n), this.real(r)))) {
       throw new McpToolError("PATH_NOT_ALLOWED", `Reading ${n} is outside ALLOWED_READ_PATHS.`);
     }
     if (opts.mustExist !== false) {
@@ -63,7 +63,7 @@ export class PathPolicy {
   write(p: string, opts: { overwrite?: boolean; dir?: boolean } = {}): string {
     const n = this.normalize(p);
     const real = this.real(n);
-    if (!this.cfg.allowedWritePaths.some((r) => this.within(real, r))) {
+    if (!this.cfg.allowedWritePaths.some((r) => this.within(real, this.real(r)))) {
       throw new McpToolError("PATH_NOT_ALLOWED", `Writing to ${n} is not allowed. Allowed roots: ${this.cfg.allowedWritePaths.join("; ")}`, undefined,
         "Use a path under one of the allowed roots, or add a folder to ALLOWED_WRITE_PATHS.");
     }

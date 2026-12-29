@@ -8,10 +8,13 @@ import { authorize } from "../../src/transport/http.js";
 
 const cfg = loadConfig({ RESOLVE_ADAPTER: "mock", LOG_DIR: "test-output/logs", ALLOWED_WRITE_PATHS: join(tmpdir(), "rmcp-sec") }, []);
 
+// A folder outside every allowed root on this system.
+const OUTSIDE = process.platform === "win32" ? "C:\\Windows" : "/etc";
+
 describe("security", () => {
   it("path sandbox rejects writes outside allowed roots, relative paths, NUL bytes and device paths", () => {
     const p = new PathPolicy(cfg.paths);
-    expect(() => p.write("C:\\Windows\\evil.mp4")).toThrow(/not allowed/);
+    expect(() => p.write(join(OUTSIDE, "evil.mp4"))).toThrow(/not allowed/);
     expect(() => p.write(join(tmpdir(), "rmcp-sec", "..", "..", "escape.mp4"))).toThrow(/not allowed/);
     expect(() => p.write("relative/out.mp4")).toThrow(/absolute/);
     expect(() => p.read("C:\\a\0b")).toThrow(/NUL/);
