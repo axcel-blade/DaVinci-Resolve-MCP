@@ -35,6 +35,13 @@ const tools = toolCount();
           <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
         </ol>
         <div class="cmd"><code>{win}</code><button type="button" data-copy={win}>Copy</button></div>
+        <h4>After install</h4>
+        <ol class="steps">
+          <li>Open <strong>DaVinci Resolve</strong> (Studio or free, 18.5 or later) and set <strong>Preferences &gt; System &gt; General &gt; External scripting using</strong> to <strong>Local</strong>.</li>
+          <li>The server needs 64-bit Python 3.6 or later. The installer adds Python if it is missing. Check with <code>python --version</code> in a new PowerShell window.</li>
+          <li>Fully quit and reopen your AI client.</li>
+          <li>Ask: <em>"Check the DaVinci Resolve status, then create a 1080×1920 vertical timeline called 'Shorts'."</em></li>
+        </ol>
       </div>
       <div class="card">
         <h3>macOS</h3>
@@ -45,6 +52,13 @@ const tools = toolCount();
           <li>Press <kbd>Enter</kbd> and wait for it to finish.</li>
         </ol>
         <div class="cmd"><code>{mac}</code><button type="button" data-copy={mac}>Copy</button></div>
+        <h4>After install</h4>
+        <ol class="steps">
+          <li>Open <strong>DaVinci Resolve</strong> (Studio or free, 18.5 or later) and set <strong>Preferences &gt; System &gt; General &gt; External scripting using</strong> to <strong>Local</strong>.</li>
+          <li>The server needs 64-bit Python 3.6 or later, which the installer does not add. Check with <code>python3 --version</code> in Terminal, and get it from <a href="https://www.python.org/downloads/">python.org</a> if it is missing.</li>
+          <li>Fully quit and reopen your AI client.</li>
+          <li>Ask: <em>"Check the DaVinci Resolve status, then create a 1080×1920 vertical timeline called 'Shorts'."</em></li>
+        </ol>
       </div>
     </div>
     <p class="note">
@@ -54,15 +68,6 @@ const tools = toolCount();
     </p>
 
     <div class="card stack">
-      <h3>After install</h3>
-      <ol class="steps">
-        <li>Start <strong>DaVinci Resolve</strong> (Studio or free, 18.5 or later) and set <strong>Preferences → System → General → External scripting using</strong> to <strong>Local</strong>.</li>
-        <li>Make sure 64-bit Python 3.6+ is on your PATH: the server talks to DaVinci Resolve through its official Python scripting API.</li>
-        <li>Fully quit and reopen your MCP client, then ask: <em>"Check the DaVinci Resolve status, then create a 1080×1920 vertical timeline called 'Shorts'."</em></li>
-      </ol>
-    </div>
-
-    <div class="card stack">
       <h3>Manual install</h3>
       <p>Needs Git, Node.js 20.12+, pnpm (via Corepack) and 64-bit Python 3.6+.</p>
       <ol class="steps">
@@ -70,7 +75,7 @@ const tools = toolCount();
         <li>Install and build: <code>corepack enable</code>, <code>pnpm install</code>, <code>pnpm build</code>.</li>
         <li>Register it with Claude Desktop: <code>scripts\install.ps1 -ConfigureClaude</code> on Windows or <code>./scripts/install.sh --configure-claude</code> on macOS.</li>
         <li>Check the setup: <code>scripts\diagnostics.ps1</code> or <code>./scripts/diagnostics.sh</code>.</li>
-        <li>Then follow the <strong>After install</strong> steps above.</li>
+        <li>Then follow the <strong>After install</strong> steps for your system above.</li>
       </ol>
       <p class="note">Full guide, ChatGPT and remote HTTP: <a href={href("/docs/installation/")}>installation guide</a>.</p>
     </div>
