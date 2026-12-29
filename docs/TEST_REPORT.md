@@ -104,6 +104,10 @@ Generated 2026-11-26T19:23:16.399Z by `pnpm test:report`.
 
 - none recorded
 
+## Not tested
+
+- DaVinci Resolve on macOS. CI runs the installer and the simulated tests there, but not the connection to DaVinci Resolve.
+
 ## Known limitations
 
 See [SUPPORTED_FEATURES.md](SUPPORTED_FEATURES.md) for every feature that the scripting API does not expose and the alternative each tool offers.

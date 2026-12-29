@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Example client configs for Claude Desktop, Cursor and VS Code, for Windows and macOS (`examples/`).
+- CI also runs the tests on macOS.
+- Fixed: on macOS, files could not be written to a folder that is reached through a link, such as the temporary folder.
+- The documentation says which parts were not tested on macOS.
+
 ## 1.3.0 — 2026-12-29
 
 - The installers can remove DaVinci Resolve MCP again: `-Uninstall` on Windows, `--uninstall` on macOS.

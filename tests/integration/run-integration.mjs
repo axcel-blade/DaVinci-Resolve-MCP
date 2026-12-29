@@ -36,6 +36,7 @@ for (const [n, r] of Object.entries(suites)) {
 }
 const unsupported = liveReports.flatMap((r) => r.report.filter((x) => x.result === "unsupported").map((x) => x.test));
 md += `\n## Unsupported in the tested Resolve version\n\n${unsupported.length ? unsupported.map((u) => `- ${u}`).join("\n") : "- none recorded"}\n`;
+md += `\n## Not tested\n\n- DaVinci Resolve on macOS. CI runs the installer and the simulated tests there, but not the connection to DaVinci Resolve.\n`;
 md += `\n## Known limitations\n\nSee [SUPPORTED_FEATURES.md](SUPPORTED_FEATURES.md) for every feature that the scripting API does not expose and the alternative each tool offers.\n`;
 writeFileSync(join(root, "docs", "TEST_REPORT.md"), md);
 console.log("docs/TEST_REPORT.md written");

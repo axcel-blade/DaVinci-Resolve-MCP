@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "davinci-resolve": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\DaVinci-Resolve-MCP\\dist\\index.js"
+      ],
+      "env": {
+        "RESOLVE_ADAPTER": "python",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
