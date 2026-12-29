@@ -84,7 +84,7 @@ describe("MCP server", () => {
   });
 
   it("blocks writes outside allowed folders", async () => {
-    const r = await call("timeline_export_edl", { path: "C:\\Windows\\out.edl" });
+    const r = await call("timeline_export_edl", { path: process.platform === "win32" ? "C:\\Windows\\out.edl" : "/etc/out.edl" });
     expect(r.error?.code).toBe("PATH_NOT_ALLOWED");
   });
 
