@@ -149,3 +149,25 @@ Scripted live check: `pnpm test:live` ([TESTING.md](TESTING.md)). Problems: [TRO
 | `output\luts\` | generated `.cube` looks |
 | `%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Support\LUT\MCP\` | copies of applied LUTs (Resolve only loads LUTs from its LUT folders) |
 | `logs\` | server log and operation log |
+
+## Uninstall
+
+Quit your AI clients first. The installer also removes what it installed.
+
+Windows (PowerShell):
+
+```powershell
+& ([scriptblock]::Create((irm https://axcel-blade.github.io/DaVinci-Resolve-MCP/install.ps1))) -Uninstall
+```
+
+macOS (Terminal):
+
+```bash
+curl -fsSL https://axcel-blade.github.io/DaVinci-Resolve-MCP/install.sh | bash -s -- --uninstall
+```
+
+This removes the install folder, its `davinci-resolve` entries in your MCP clients. Client entries that start another copy of the server
+stay, and so do your documents, files in the install folder's `output`, Node.js and pnpm. For a custom folder, add
+`-InstallDir` (macOS: `--dir`).
+
+If you installed from source, remove the `davinci-resolve` entry from your clients, then delete the project folder.
