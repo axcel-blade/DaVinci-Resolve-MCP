@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The website has instructions to uninstall, for Windows and macOS.
 - Example client configs for Claude Desktop, Cursor and VS Code, for Windows and macOS (`examples/`).
 - CI also runs the tests on macOS.
 - Fixed: on macOS, files could not be written to a folder that is reached through a link, such as the temporary folder.
